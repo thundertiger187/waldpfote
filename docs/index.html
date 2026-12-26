@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#111914">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Waldpfote – Eichhörnchen POV</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="webgl-canvas" aria-label="Waldpfote 3D-Spielwelt"></canvas>
+    <div id="danger-vignette" aria-hidden="true"></div>
+
+    <!-- Minimal Immersive HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-pill" id="stash-pill">
+          <span class="dot-amber"></span>
+          <span id="stash-count">0 / 10 Vorräte</span>
+          <span class="hud-sep">·</span>
+          <span id="zone-label">Mischwald</span>
+        </div>
+
+        <div class="stamina-wrap" aria-label="Ausdauer">
+          <div id="stamina-fill"></div>
+        </div>
+
+        <div class="hud-actions-top">
+          <button id="btn-scent" class="icon-btn" type="button" title="Geruchssinn (Q)">Geruch</button>
+          <button id="btn-pause" class="icon-btn" type="button" aria-label="Einstellungen und Pause">⚙</button>
+        </div>
+      </div>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+      <div id="context-badge" class="context-badge hidden"></div>
+
+      <!-- Touch Surfaces & Controls -->
+      <div id="look-zone" aria-hidden="true"></div>
+
+      <div id="joystick-zone" aria-label="Bewegung">
+        <div id="joystick-base">
+          <div id="joystick-knob"></div>
+        </div>
+      </div>
+
+      <div id="touch-buttons">
+        <button id="btn-interact" class="act-btn act-primary" type="button">Greifen</button>
+        <button id="btn-climb" class="act-btn" type="button">Klettern</button>
+        <button id="btn-sprint" class="act-btn" type="button">Sprint</button>
+        <button id="btn-jump" class="act-btn act-jump" type="button">Sprung</button>
+      </div>
+    </div>
+
+    <!-- Start Screen Overlay -->
+    <div id="start-screen" class="overlay">
+      <div class="panel">
+        <div class="panel-head">
+          <h1>Waldpfote</h1>
+          <span class="ver-tag">v1.0.0 · Vertical Slice</span>
+        </div>
+        <p class="profile-line"><strong>Europäisches Eichhörnchen</strong> · 18 cm Augenhöhe · Mischwald &amp; Stadtrand</p>
+        <p class="desc">
+          Sammle 10 Eicheln oder Haselnüsse und vergrabe sie im weichen Waldboden.
+          Klettere an Baumstämmen und Holzzäunen, springe über Baumkronen und nutze Stromleitungen über die Straße.
+          Meide Autos, die streunende Katze und den kreisenden Greifvogel.
+        </p>
+
+        <div class="controls-grid">
+          <div class="ctrl-box">
+            <strong>Touch (Handy)</strong>
+            <span>Links: Joystick · Rechts ziehen: Umsehen · Buttons: Sprung (halten = weiter), Klettern, Sprint, Greifen</span>
+          </div>
+          <div class="ctrl-box">
+            <strong>Desktop</strong>
+            <span>WASD + Maus · Leertaste: Sprung · E: Klettern · Shift: Sprint · F: Greifen/Vergraben · Q: Geruchssinn</span>
+          </div>
+        </div>
+
+        <div class="panel-actions">
+          <button id="btn-play" class="btn-primary" type="button">Spielen</button>
+          <button id="btn-install-start" class="btn-secondary hidden" type="button">Installieren</button>
+        </div>
+        <p id="best-record-start" class="meta-note"></p>
+      </div>
+    </div>
+
+    <!-- Pause / Settings Modal -->
+    <div id="pause-screen" class="overlay hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Einstellungen</h2>
+          <span class="ver-tag">Waldpfote 1.0.0</span>
+        </div>
+
+        <div class="setting-row">
+          <label for="sel-quality">Grafikqualität</label>
+          <select id="sel-quality">
+            <option value="low">Niedrig (mehr FPS)</option>
+            <option value="medium" selected>Mittel</option>
+            <option value="high">Hoch</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <label for="sel-lighting">Tageszeit</label>
+          <select id="sel-lighting">
+            <option value="golden-hour" selected>Goldene Stunde</option>
+            <option value="daylight">Tag</option>
+            <option value="dusk">Dämmerung</option>
+          </select>
+        </div>
+
+        <label class="toggle-row">
+          <span>Kamera-Stabilisierung (Motion-Sickness-Schutz)</span>
+          <input id="chk-stabilize" type="checkbox">
+        </label>
+
+        <label class="toggle-row">
+          <span>Auto-Klettern an Stamm und Zaun</span>
+          <input id="chk-autoclimb" type="checkbox" checked>
+        </label>
+
+        <label class="toggle-row">
+          <span>Ton (Wald, Verkehr, Gefahren)</span>
+          <input id="chk-sound" type="checkbox" checked>
+        </label>
+
+        <div class="panel-actions">
+          <button id="btn-resume" class="btn-primary" type="button">Weiter</button>
+          <button id="btn-restart" class="btn-secondary" type="button">Neu starten</button>
+          <button id="btn-install-pause" class="btn-secondary" type="button">Installieren</button>
+        </div>
+        <p id="install-note" class="meta-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
