@@ -1,0 +1,11 @@
+{
+  "name": "waldpfote",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Waldpfote – 3D-First-Person-Eichhörnchen-Spiel (Vertical Slice, PWA)",
+  "scripts": {
+    "test": "node --test tests/unit.test.mjs",
+    "test:e2e": "/workspace/.venv-pw/bin/python tests/e2e.py"
+  }
+}
