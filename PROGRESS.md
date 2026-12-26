@@ -1,7 +1,7 @@
 # Waldpfote 1.0.0 – Fortschritt
 
 - [x] Meilenstein 1: Repo, lokales Three.js-Bundle (v0.170.0 + MIT-Lizenz), PWA-Manifest & Icons, modulares `AnimalProfile` (`EUROPEAN_SQUIRREL`)
-- [ ] Meilenstein 2: Prozedurale PBR-Texturen, Licht/Himmel/Nebel & 3D-Welt (Mischwald + Stadtrand)
+- [x] Meilenstein 2: Prozedurale PBR-Texturen, Licht/Himmel/Nebel & 3D-Welt (Mischwald + Stadtrand, 30 Bäume, Baumkronen-Autobahn, Zäune, Straße, Stromleitungen, 6 Häuser)
 - [ ] Meilenstein 3: Eichhörnchen-POV-Controller (Laufen, Klettern, Springen, Pfoten, Touch & Desktop)
 - [ ] Meilenstein 4: Gameplay (Nüsse sammeln/vergraben, Geruchssinn, Autos, Katze, Greifvogel) & Web-Audio
 - [ ] Meilenstein 5: Mobile-UI, Einstellungen, PWA-Service-Worker & Einstiegspunkt
