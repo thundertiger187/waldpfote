@@ -89,7 +89,7 @@ export function createForestFloorTextures() {
   const b = bump.getContext('2d');
   const rand = mulberry32(202);
 
-  c.fillStyle = '#333b24';
+  c.fillStyle = '#5a6640';
   c.fillRect(0, 0, w, h);
   b.fillStyle = '#808080';
   b.fillRect(0, 0, w, h);
@@ -114,7 +114,7 @@ export function createForestFloorTextures() {
   }
 
   // Scattered fallen leaves (golden, russet, dried oak)
-  const leafColors = ['#7c4b23', '#965d2a', '#644120', '#a97434', '#553a1e', '#4c5e2a'];
+  const leafColors = ['#a66b32', '#c4833e', '#86582c', '#d49a4a', '#75532c', '#69823d'];
   for (let i = 0; i < 720; i++) {
     const x = rand() * w;
     const y = rand() * h;

@@ -24,8 +24,8 @@ export const LIGHTING_PRESETS = {
     sunIntensity: 2.6,
     sunPos: new THREE.Vector3(-48, 28, -32),
     hemiSky: 0x9ec0d6,
-    hemiGround: 0x3b4428,
-    hemiIntensity: 0.95,
+    hemiGround: 0x5d6b42,
+    hemiIntensity: 1.45,
     fogColor: 0xc9b48e,
     fogDensity: 0.0115,
     exposure: 1.08,
@@ -35,8 +35,8 @@ export const LIGHTING_PRESETS = {
     sunIntensity: 2.5,
     sunPos: new THREE.Vector3(-28, 56, -24),
     hemiSky: 0xb8dcf5,
-    hemiGround: 0x485634,
-    hemiIntensity: 1.05,
+    hemiGround: 0x67784b,
+    hemiIntensity: 1.45,
     fogColor: 0xc8d9df,
     fogDensity: 0.0085,
     exposure: 1.05,
@@ -46,8 +46,8 @@ export const LIGHTING_PRESETS = {
     sunIntensity: 1.45,
     sunPos: new THREE.Vector3(-56, 13, -24),
     hemiSky: 0x5c618a,
-    hemiGround: 0x24261c,
-    hemiIntensity: 0.72,
+    hemiGround: 0x3e4234,
+    hemiIntensity: 1.05,
     fogColor: 0x4a4354,
     fogDensity: 0.0145,
     exposure: 0.96,
@@ -140,10 +140,10 @@ export function buildWorld(scene, renderer, { quality = 'medium', lighting = 'go
   const posAttr = terrainGeo.attributes.position;
   const colors = new Float32Array(posAttr.count * 3);
 
-  const cForest = new THREE.Color(0x6b7748);
-  const cMoss = new THREE.Color(0x4f6834);
-  const cPark = new THREE.Color(0x7d9252);
-  const cTownGrass = new THREE.Color(0x6c8746);
+  const cForest = new THREE.Color(0xa6b37d);
+  const cMoss = new THREE.Color(0x88a665);
+  const cPark = new THREE.Color(0xaec47c);
+  const cTownGrass = new THREE.Color(0x9bb86c);
   const tmpCol = new THREE.Color();
 
   for (let i = 0; i < posAttr.count; i++) {
